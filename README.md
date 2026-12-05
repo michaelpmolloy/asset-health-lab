@@ -1,10 +1,7 @@
-# Iron Ore Intelligence Platform
+# Asset Health Lab
 
-> WA's budget runs on iron ore. This platform follows it from the mine to the port to the state's royalty cheque, and tracks the ships carrying it in near real time.
+A learning lab for data engineering and predictive maintenance, using industrial sensor and event data to explore asset health.
 
-**Status:** building (Oct 2026 – Jul 2027). Part 1 *Follow the Ore* (batch) ships Jan 2027; Part 2 *Iron Ore Nowcast* (streaming + ML) ships Apr–Jul 2027.
+Current focus: profile CARE to Compare Farm A wind turbine data with DuckDB and SQL. Other datasets include MetroPT-3 compressors, SCANIA Component X trucks, and NASA IMS bearings.
 
-**Stack:** Azure · Databricks · Delta · Unity Catalog · dbt · ADF · Lakeflow Jobs · Event Hubs · MQTT · Terraform · GitHub Actions · Power BI
-
-## Headline numbers
-Coming soon.
+Raw data is stored under `data/raw/` and is not committed to Git.
