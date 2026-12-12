@@ -97,3 +97,17 @@ WHERE asset_id = 11;
 --     Within one dataset, sorted by time, measure the gap between each reading and the
 --     one before it. Report the typical gap per dataset.
 --     Check: is it really 10 minutes? Are there gaps that are much longer, or shorter?
+
+WITH intervals AS (
+    SELECT filename,
+            time_stamp - LAG(time_stamp) OVER (PARTITION BY filename ORDER BY time_stamp) AS time_interval
+    FROM farm_a
+    ORDER BY filename, time_stamp
+)
+
+SELECT filename,
+        median(time_interval) AS median_interval,
+        min(time_interval) AS min_interval,
+        max(time_interval) AS max_interval
+FROM intervals
+GROUP BY filename;
